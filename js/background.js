@@ -2,7 +2,10 @@ const MENU_ID = 'COLLECT_COMMIT';
 const AGENT_MENU_ID = 'COLLECT_AGENT_MESSAGE';
 const STORAGE_KEY = 'weeklyCommits';
 
-const URL_PATTERNS = ['*://*.atlassian.net/browse/*'];
+const URL_PATTERNS = [
+  '*://*.atlassian.net/browse/*',
+  '*://*.atlassian.net/jira/browse/*'
+];
 
 chrome.runtime.onInstalled.addListener(createMenu);
 chrome.runtime.onStartup.addListener(createMenu);
@@ -54,7 +57,7 @@ function sendToContent(tabId, request, isRetry, onData) {
       return;
     }
     if (!data) {
-      notify('Error', 'No case data found. Open a JIRA case (/browse/KEY) page.');
+      notify('Error', 'No case data found. Open a JIRA case page.');
       return;
     }
     onData(data);

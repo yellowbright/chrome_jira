@@ -3,7 +3,7 @@
   "name": "JIRA Commit Collector",
   "short_name": "Commit Collector",
   "description": "Right-click a JIRA case to copy its GIT commit message or a formatted cursor agent message into the clipboard.",
-  "version": "1.1.0",
+  "version": "1.1.1",
 
   "action": {
     "default_title": "Commit Collector",
@@ -37,7 +37,10 @@
   "content_scripts": [
     {
       "run_at": "document_end",
-      "matches": ["*://*.atlassian.net/browse/*"],
+      "matches": [
+        "*://*.atlassian.net/browse/*",
+        "*://*.atlassian.net/jira/browse/*"
+      ],
       "js": ["js/content.js"]
     }
   ],
